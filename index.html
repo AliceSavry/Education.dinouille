@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opération "Zen" pour notre Chienne</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Librairie pour convertir le Markdown en HTML -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .card-illustration {
+            height: 160px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            border-radius: 0.5rem;
+            background-color: #f0f4f8;
+        }
+        .gemini-response {
+            prose-p:text-slate-700;
+            prose-ul:list-disc;
+            prose-ul:pl-5;
+            prose-strong:text-amber-700;
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #b45309;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .modal-content ul, .modal-content ol {
+            list-style-position: inside;
+        }
+        .modal-content li {
+            margin-bottom: 0.5rem;
+        }
+        .modal-content h4 {
+            font-weight: bold;
+            color: #78350f; /* amber-900 */
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .clickable-card {
+             cursor: pointer;
+             transition: all 0.3s ease;
+        }
+        .clickable-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800">
+
+    <div class="container mx-auto p-4 sm:p-6 md:p-8">
+        
+        <header class="text-center bg-white p-8 rounded-xl shadow-lg mb-8">
+            <h1 class="text-4xl md:text-5xl font-bold text-amber-800">Opération "Zen" pour notre Chienne !</h1>
+            <p class="text-slate-500 mt-2 text-lg">Le guide pratique de Mon Coach Canin</p>
+            <img src="https://storage.googleapis.com/gemini-prod-us-central1-925708573532/uploaded/dina.jpg-95a16d67-2464-4f83-9d8b-743877f2a969" alt="Photo de notre chienne Dina" class="mt-6 rounded-lg shadow-md mx-auto w-full max-w-lg h-auto object-cover">
+        </header>
+
+        <!-- Section des outils interactifs Gemini -->
+        <section class="mb-8">
+            <h2 class="text-3xl font-bold text-center text-amber-800 mb-6">Outils Interactifs du Coach ✨</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <div class="bg-white p-6 rounded-xl shadow-lg flex flex-col">
+                    <h3 class="text-2xl font-bold text-amber-800 mb-4">Générateur d'Idées de Tours</h3>
+                    <p class="text-slate-600 mb-4">En panne d'inspiration ? Demandez au coach une nouvelle idée de tour amusant à apprendre à notre chienne pour la stimuler mentalement.</p>
+                    <button id="trick-generator-btn" class="w-full bg-amber-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-amber-700 transition-colors duration-300 flex items-center justify-center">
+                        ✨ Proposer un nouveau tour !
+                    </button>
+                    <div id="trick-generator-result" class="mt-4 p-4 bg-slate-50 rounded-lg min-h-[100px] prose gemini-response"></div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg flex flex-col">
+                    <h3 class="text-2xl font-bold text-amber-800 mb-4">Analyseur de Comportement</h3>
+                    <p class="text-slate-600 mb-4">Un comportement vous intrigue ? Décrivez-le ci-dessous et le coach vous donnera une analyse et des pistes de solution.</p>
+                    <textarea id="behavior-input" class="w-full border border-slate-300 rounded-lg p-2 mb-4 h-24 focus:ring-2 focus:ring-amber-500" placeholder="Ex: Elle gratte la porte quand je suis au téléphone..."></textarea>
+                    <button id="behavior-analyzer-btn" class="w-full bg-amber-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-amber-700 transition-colors duration-300 flex items-center justify-center">
+                        ✨ Analyser ce comportement
+                    </button>
+                    <div id="behavior-analyzer-result" class="mt-4 p-4 bg-slate-50 rounded-lg min-h-[100px] prose gemini-response"></div>
+                </div>
+
+            </div>
+        </section>
+
+        <hr class="my-8 border-slate-300">
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <div class="bg-white p-6 rounded-xl shadow-lg flex flex-col">
+                <h2 class="text-2xl font-bold text-amber-800 mb-4">Qui est-elle ?</h2>
+                <div class="card-illustration">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 text-yellow-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a5.5 5.5 0 0 1 3.5 9.25V13a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-1.75A5.5 5.5 0 0 1 12 2zm-1 14h3a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1zm-1 4h5a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1z"/></svg>
+                </div>
+                <ul class="list-disc list-inside space-y-2 flex-grow">
+                    <li><strong>Profil :</strong> 3/4 Pinscher, 1/4 Jack Russell, en pleine adolescence.</li>
+                    <li><strong>"Super-pouvoirs" :</strong> Intelligence vive, énergie débordante, besoin d'un "travail".</li>
+                    <li><strong>La cause :</strong> Ses comportements sont un cri : "Je m'ennuie ! Mon cerveau a besoin de travailler !"</li>
+                </ul>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg flex flex-col">
+                <h2 class="text-2xl font-bold text-amber-800 mb-4">Notre Philosophie : L'Éducation Positive</h2>
+                <div class="card-illustration">
+                     <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 text-pink-500" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </div>
+                <ul class="list-disc list-inside space-y-2 flex-grow">
+                    <li><strong>Zéro punition, zéro crierie :</strong> La peur aggrave les problèmes.</li>
+                    <li><strong>On encourage les bons comportements :</strong> Surtout le calme !</li>
+                    <li><strong>On ignore les mauvais :</strong> L'agitation ne rapporte rien.</li>
+                    <li><strong>Objectif :</strong> Confiance et complicité pour qu'elle ait envie de coopérer.</li>
+                </ul>
+            </div>
+
+            <div class="bg-red-100 border-l-4 border-red-500 p-6 rounded-xl shadow-lg flex flex-col">
+                <h2 class="text-2xl font-bold text-red-600 mb-4">PRIORITÉ SÉCURITÉ ! Les Chats</h2>
+                <div class="card-illustration bg-red-50">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                </div>
+                <ul class="list-disc list-inside space-y-2 text-red-800 flex-grow">
+                    <li>Le harcèlement, même pour "jouer", est dangereux et stressant.</li>
+                    <li><strong>Règle n°1 : ZÉRO contact sans surveillance active.</strong></li>
+                    <li><strong>Gestion :</strong> Utiliser des barrières pour bébé et assurer des zones refuges en hauteur.</li>
+                </ul>
+            </div>
+
+            <!-- CARTE PILIER 1 -->
+            <div id="pillar-1" class="bg-white p-6 rounded-xl shadow-lg flex flex-col clickable-card">
+                <h2 class="text-2xl font-bold text-amber-800 mb-4">Pilier 1 : Les Dépenses (La Clé !)</h2>
+                <div class="card-illustration">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 text-green-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M7 18m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M13 6l2 8l-4 -3l-4 3l2 -8z"></path><path d="M5 18h-2a1 1 0 0 1 -1 -1v-12a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v12a1 1 0 0 1 -1 1h-2"></path><path d="M3 12l2.32 0"></path><path d="M18.68 12l2.32 0"></path></svg>
+                </div>
+                <p class="text-center italic text-slate-500 mb-4">Fatiguer son cerveau > fatiguer ses pattes</p>
+                <ul class="list-disc list-inside space-y-2 flex-grow">
+                    <li><strong>Physique :</strong> Promenades de QUALITÉ.</li>
+                    <li><strong>Mental :</strong> Flair, Réflexion, Mastication.</li>
+                </ul>
+            </div>
+
+            <!-- CARTE PILIER 2 -->
+            <div id="pillar-2" class="bg-white p-6 rounded-xl shadow-lg flex flex-col clickable-card">
+                <h2 class="text-2xl font-bold text-amber-800 mb-4">Pilier 2 : Gérer les Aboiements</h2>
+                <div class="card-illustration">
+                    <div class="flex items-center space-x-4"><div class="text-center"><p class="font-bold">IGNORER</p></div><span class="text-2xl font-bold text-amber-600">→</span><div class="text-center"><p class="font-bold">RÉCOMPENSER</p></div></div>
+                </div>
+                <ul class="list-disc list-inside space-y-2 flex-grow">
+                    <li><strong>Pour l'attention :</strong> Ignorer puis récompenser le silence.</li>
+                    <li><strong>Alternative :</strong> Apprendre à aller "à sa place".</li>
+                </ul>
+            </div>
+
+            <!-- CARTE PILIER 3 -->
+            <div id="pillar-3" class="bg-white p-6 rounded-xl shadow-lg flex flex-col clickable-card">
+                <h2 class="text-2xl font-bold text-amber-800 mb-4">Pilier 3 : C'est nous qui décidons !</h2>
+                 <div class="card-illustration">
+                     <div class="flex items-center space-x-4"><div class="text-center"><p class="font-bold">Agitation</p><p class="text-sm">On ignore</p></div><span class="text-2xl font-bold text-amber-600">→</span><div class="text-center"><p class="font-bold">Calme</p><p class="text-sm">On câline</p></div></div>
+                </div>
+                <ul class="list-disc list-inside space-y-2 flex-grow">
+                    <li><strong>Principe :</strong> Le calme attire l'attention.</li>
+                    <li><strong>Si elle s'agite :</strong> On l'ignore.</li>
+                    <li><strong>Si elle est calme :</strong> On va la voir.</li>
+                </ul>
+            </div>
+
+            <!-- CARTE PILIER 4 -->
+            <div id="pillar-4" class="bg-white p-6 rounded-xl shadow-lg flex flex-col clickable-card">
+                <h2 class="text-2xl font-bold text-amber-800 mb-4">Pilier 4 : Cohabitation avec les Chats</h2>
+                 <div class="card-illustration">
+                    <div class="text-center font-bold text-green-600 p-4">Voir le chat + Calme = Jackpot !</div>
+                </div>
+                <ul class="list-disc list-inside space-y-2 flex-grow">
+                    <li><strong>Gestion :</strong> Laisser d'intérieur au début.</li>
+                    <li><strong>Apprentissage :</strong> Association positive.</li>
+                </ul>
+            </div>
+
+            <!-- CARTE JARDIN -->
+            <div id="garden-card" class="bg-white p-6 rounded-xl shadow-lg flex flex-col clickable-card">
+                <h2 class="text-2xl font-bold text-amber-800 mb-4">Notre Atout Secret : Le Jardin !</h2>
+                <div class="card-illustration">
+                     <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 text-green-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22s1.5-2 3-2 3 2 3 2 1.5-2 3-2 3 2 3 2 1.5-2 3-2 3 2 3 2H2z"></path><path d="M14 12a2 2 0 1 0-4 0c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2z"></path><path d="M12 2v2"></path><path d="m4.9 4.9 1.4 1.4"></path><path d="M2 12h2"></path><path d="m4.9 19.1 1.4-1.4"></path><path d="M12 22v-2"></path><path d="m19.1 19.1-1.4-1.4"></path><path d="M22 12h-2"></path><path d="m19.1 4.9-1.4 1.4"></path></svg>
+                </div>
+                <ul class="list-disc list-inside space-y-2 flex-grow">
+                    <li><strong>Le jardin n'est PAS une promenade.</strong></li>
+                    <li><strong>Transformons-le en terrain de jeu mental :</strong>
+                        <ul class="list-['-_'] list-inside ml-4">
+                            <li>Repas au trésor, Cache-cache, Entraînement.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="bg-slate-800 text-white p-6 rounded-xl shadow-lg flex flex-col md:col-span-2 lg:col-span-1">
+                <h2 class="text-2xl font-bold text-amber-400 mb-4">Notre Nouvelle Journée Type</h2>
+                <div class="card-illustration bg-slate-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                </div>
+                <ul class="space-y-2 text-slate-300 flex-grow">
+                    <li><strong>Matin :</strong> Sortie rapide + Repas-recherche.</li>
+                    <li><strong>Avant départ :</strong> Promenade de flair (30 min).</li>
+                    <li><strong>Absence :</strong> Kong et séparation des chats.</li>
+                    <li><strong>Retour :</strong> GRANDE promenade (45-60 min).</li>
+                    <li><strong>Soirée :</strong> Session tours + Exercice calme chats.</li>
+                </ul>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg flex flex-col md:col-span-2 lg:col-span-3">
+                <h2 class="text-3xl font-bold text-amber-800 mb-4 text-center">Les 3 Mots d'Ordre pour Réussir</h2>
+                <div class="flex flex-col md:flex-row justify-around items-center flex-grow">
+                    <div class="text-center p-4"><h3 class="text-2xl font-bold">PATIENCE</h3><p class="text-slate-500">Les changements ne se font pas en un jour.</p></div>
+                    <div class="text-center p-4"><h3 class="text-2xl font-bold">COHÉRENCE</h3><p class="text-slate-500">Toute la famille doit appliquer les mêmes règles.</p></div>
+                    <div class="text-center p-4"><h3 class="text-2xl font-bold">POSITIVITÉ</h3><p class="text-slate-500">Célébrez chaque petit progrès !</p></div>
+                </div>
+                <img src="https://storage.googleapis.com/gemini-prod-us-central1-925708573532/uploaded/dina.jpg-95a16d67-2464-4f83-9d8b-743877f2a969" alt="Notre objectif : l'harmonie !" class="mt-6 rounded-lg shadow-md mx-auto w-full max-w-3xl h-64 object-cover object-top">
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Structure de la Modale (cachée par défaut) -->
+    <div id="modal" class="fixed inset-0 bg-black bg-opacity-60 hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col">
+            <header class="p-4 border-b flex justify-between items-center">
+                <h3 id="modal-title" class="text-2xl font-bold text-amber-800"></h3>
+                <button id="modal-close-btn" class="text-slate-500 hover:text-slate-800 text-3xl">&times;</button>
+            </header>
+            <main id="modal-content" class="p-6 overflow-y-auto modal-content"></main>
+        </div>
+    </div>
+
+    <script type="module">
+        // --- Configuration et éléments du DOM ---
+        const API_KEY = "";
+        const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${API_KEY}`;
+        
+        const trickBtn = document.getElementById('trick-generator-btn');
+        const trickResultDiv = document.getElementById('trick-generator-result');
+        const behaviorBtn = document.getElementById('behavior-analyzer-btn');
+        const behaviorInput = document.getElementById('behavior-input');
+        const behaviorResultDiv = document.getElementById('behavior-analyzer-result');
+        const loaderHTML = '<div class="flex justify-center items-center"><div class="loader"></div></div>';
+
+        // --- Logique de la Modale ---
+        const modal = document.getElementById('modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalContent = document.getElementById('modal-content');
+        const modalCloseBtn = document.getElementById('modal-close-btn');
+
+        const pillarsContent = {
+            'pillar-1': {
+                title: 'Pilier 1 : Les Dépenses (La Clé !)',
+                content: `<h4>La Dépense Physique : Qualité > Quantité</h4><ul><li><strong>Promenades de flair :</strong> Laissez-la renifler autant qu'elle le souhaite. 20 minutes à explorer des odeurs la fatiguent plus que 20 minutes de marche rapide. C'est le "journal" pour un chien.</li><li><strong>Activités intenses :</strong> Intégrez des sessions courtes de jeu comme le lancer de balle (pas plus de 10-15 min pour protéger ses articulations) ou des courses dans un lieu sécurisé.</li></ul><h4>La Dépense Mentale : Le plus important !</h4><ul><li><strong>Nourriture-Jeu :</strong> Ne donnez PLUS JAMAIS ses repas dans une gamelle. Utilisez des tapis de fouille, des Kongs, ou éparpillez simplement ses croquettes dans le jardin. Elle doit "travailler" pour manger.</li><li><strong>Apprentissage :</strong> Faites 2 à 3 sessions de 5 minutes par jour pour lui apprendre des tours. "Assis", "Couché", "Donne la patte", "Tourne", "Touche"... cela renforce votre lien et stimule son cerveau.</li><li><strong>Mastication :</strong> Fournissez-lui des objets à mâcher sécuritaires (bois de cerf, fromage de yak, jouets en caoutchouc résistant). La mastication est une activité apaisante qui libère des endorphines.</li></ul>`
+            },
+            'pillar-2': {
+                title: 'Pilier 2 : Gérer les Aboiements',
+                content: `<h4>Ne criez pas !</h4><p>Quand vous criez "Tais-toi !", le chien pense que vous aboyez avec lui. Cela ne fait qu'augmenter l'excitation.</p><h4>Apprendre l'ordre "Silence"</h4><ol class="list-decimal list-inside"><li>Laissez-la aboyer 2 ou 3 fois.</li><li>Dites fermement et calmement "Silence !".</li><li>Présentez une friandise très appétissante juste devant sa truffe. Pour la sentir, elle va devoir se taire.</li><li>Dès la première seconde de silence, dites "Oui !" et donnez la friandise.</li><li>Répétez en augmentant très progressivement la durée du silence avant de récompenser.</li></ol><h4>Ignorer les aboiements de demande</h4><p>Si elle aboie pour réclamer de l'attention (un jeu, une caresse), ignorez-la COMPLÈTEMENT. Ne la regardez pas, ne lui parlez pas, tournez-lui le dos. Dès qu'elle s'arrête, même pour reprendre son souffle, récompensez ce micro-silence.</p>`
+            },
+            'pillar-3': {
+                title: 'Pilier 3 : Canaliser la Demande d\'Attention',
+                content: `<h4>Le principe d'or : C'est vous qui initiez les contacts.</h4><p>L'objectif est de lui apprendre que le calme attire votre attention, et que l'agitation la fait fuir.</p><ul><li><strong>Si elle vous sollicite :</strong> Quand elle se colle, vous pousse du museau, ou vous saute dessus, ignorez-la. Vous pouvez vous lever et changer de pièce sans un mot, ou simplement lui tourner le dos.</li><li><strong>Récompensez le calme spontané :</strong> C'est la partie la plus importante. Dès que vous la voyez couchée tranquillement dans son panier ou sur le sol, SANS qu'elle n'ait rien demandé, approchez-vous calmement, donnez-lui une caresse douce en disant "C'est bien, calme".</li></ul><h4>Apprendre "À ta place"</h4><p>Rendez son panier irrésistible (jouets, friandises à mâcher). Envoyez-la régulièrement "à sa place" pour de courtes durées, en la récompensant quand elle y reste calme. Son panier doit être son havre de paix, jamais une punition.</p>`
+            },
+            'pillar-4': {
+                title: 'Pilier 4 : Cohabitation avec les Chats',
+                content: `<h4>Étape 1 : Management et Sécurité (Non négociable)</h4><ul><li><strong>Jamais seuls sans surveillance :</strong> C'est la règle absolue pour éviter un accident.</li><li><strong>Zones de sécurité pour les chats :</strong> Utilisez des barrières pour bébé pour créer des "zones sans chien". Assurez-vous que les chats ont toujours des points en hauteur (arbres à chat, étagères) pour se réfugier. Ils doivent pouvoir fuir à tout moment.</li></ul><h4>Étape 2 : Créer des Associations Positives</h4><ul><li><strong>L'exercice du "Jackpot" :</strong> Gardez votre chienne en laisse près de vous. Dès qu'un chat entre dans son champ de vision, donnez-lui une friandise de très haute valeur (fromage, poulet...).</li><li><strong>Le but :</strong> Elle doit apprendre que "voir un chat" prédit l'arrivée de quelque chose de délicieux. Son cerveau va associer "chat" à "plaisir" plutôt qu'à "jeu de poursuite".</li><li><strong>Condition :</strong> Elle ne reçoit la friandise que si elle reste calme. Si elle s'agite, on augmente la distance avec le chat jusqu'à ce qu'elle puisse se contrôler.</li></ul>`
+            },
+            'garden-card': {
+                title: 'Jeux pour le Jardin',
+                content: `<h4>Transformez le jardin en salle de sport cérébrale !</h4><p>Le jardin est l'endroit parfait pour des jeux qui fatiguent son esprit. Variez les plaisirs pour la garder intéressée. Voici quelques idées :</p><h4>1. Le Pistage de Friandises</h4><ul><li><strong>Niveau 1 (Facile) :</strong> Lancez une friandise dans l'herbe et dites "Cherche !".</li><li><strong>Niveau 2 (Moyen) :</strong> Pendant qu'elle ne regarde pas, créez une "piste" en frottant une friandise sur le sol sur quelques mètres et laissez une récompense au bout.</li></ul><h4>2. Le Cache-Cache de Jouets</h4><p>Utilisez un de ses jouets préférés.</p><ol class="list-decimal list-inside"><li>Montrez-lui le jouet, puis demandez-lui un "Reste".</li><li>Allez cacher le jouet (au début, de manière très visible, derrière un pot de fleurs par exemple).</li><li>Revenez vers elle et libérez-la avec un "Cherche le jouet !". Félicitez-la énormément quand elle le trouve.</li></ol><h4>3. Le Jeu des Trois Gobelets</h4><ul><li>Prenez 3 gobelets en plastique opaques.</li><li>Montrez-lui que vous cachez une friandise sous l'un d'eux.</li><li>Mélangez TRÈS LENTEMENT les gobelets.</li><li>Dites "Où est-il ?" et encouragez-la à toucher le bon gobelet avec sa patte ou son museau.</li></ul><h4>Conseil du Coach :</h4><p>Gardez toujours les sessions de jeu courtes (5-10 minutes maximum) et terminez sur une réussite pour qu'elle reste motivée !</p>`
+            }
+        };
+
+        function showModal(pillarId) {
+            const data = pillarsContent[pillarId];
+            if (data) {
+                modalTitle.textContent = data.title;
+                modalContent.innerHTML = data.content;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function hideModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.querySelectorAll('.clickable-card').forEach(card => {
+            card.addEventListener('click', () => showModal(card.id));
+        });
+
+        modalCloseBtn.addEventListener('click', hideModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                hideModal();
+            }
+        });
+
+        // --- Logique de l'API Gemini ---
+        async function callGemini(prompt, resultElement, buttonElement) {
+            resultElement.innerHTML = loaderHTML;
+            buttonElement.disabled = true;
+            buttonElement.classList.add('opacity-50', 'cursor-not-allowed');
+            const payload = { contents: [{ parts: [{ text: prompt }] }] };
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!response.ok) throw new Error(`Erreur API: ${response.statusText}`);
+                const data = await response.json();
+                const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+                resultElement.innerHTML = text ? marked.parse(text) : "Désolé, je n'ai pas pu générer de réponse.";
+            } catch (error) {
+                console.error("Erreur API Gemini:", error);
+                resultElement.textContent = "Une erreur est survenue.";
+            } finally {
+                buttonElement.disabled = false;
+                buttonElement.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        trickBtn.addEventListener('click', () => {
+            const prompt = `Agis en tant qu'éducateur canin expert, "Mon Coach Canin". Philosophie : renforcement positif. Propose UN SEUL tour amusant et facile pour une jeune chienne (10 mois, croisée Pinscher/Jack Russell, très intelligente). Décris les étapes d'apprentissage de manière simple, claire et numérotée. Ton encourageant.`;
+            callGemini(prompt, trickResultDiv, trickBtn);
+        });
+
+        behaviorBtn.addEventListener('click', () => {
+            const userInput = behaviorInput.value.trim();
+            if (!userInput) {
+                behaviorResultDiv.textContent = "Veuillez décrire un comportement.";
+                return;
+            }
+            const prompt = `Tu es "Mon Coach Canin", expert en éducation canine positive. Un utilisateur décrit le comportement de sa jeune chienne (10 mois, Pinscher/Jack Russell) : "${userInput}". Ton analyse doit suivre ce format : 1. **Cause probable :** Analyse brève (ennui, attention, etc.). 2. **Plan d'action :** Propose 2-3 étapes concrètes basées sur le renforcement positif. Reste bienveillant et pédagogue.`;
+            callGemini(prompt, behaviorResultDiv, behaviorBtn);
+        });
+
+    </script>
+
+</body>
+</html>
